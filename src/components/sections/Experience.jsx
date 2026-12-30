@@ -1,91 +1,122 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { Briefcase, MapPin } from "lucide-react";
+import { EXPERIENCE } from "../../data/portfolio";
+import { SectionHeading } from "../ui/SectionHeading";
+import { TiltCard } from "../ui/TiltCard";
+import { DebugTag } from "../ui/DebugOverlay";
 
-const experienceData = [
-  {
-    role: "AI Developer Intern",
-    company: "247 PHARMED",
-    period: "Mar 2025 - Jun 2025",
-    description: [
-      "Designed and developed a full-stack healthcare web application using Django that automated patient diagnosis, service scheduling, billing, and discount workflows.",
-      "Implemented user authentication and role-based access controls integrating MySQL and PostgreSQL databases.",
-      "Built responsive, user-friendly interfaces using HTML, CSS, JavaScript, and Bootstrap.",
-      "Collaborated using Git and unit-testing tools, leading to stable releases and smoother deployment."
-    ]
-  },
-  {
-    role: "AI Developer Intern",
-    company: "VISWAM.AI",
-    period: "2025",
-    description: [
-      "Developed AI/ML solutions in Python by preprocessing data with Pandas and training custom scikit-learn models.",
-      "Fine-tuned models using GridSearchCV and performed error analysis to increase accuracy and scalability. ",
-      "Deployed production-ready AI systems on AWS using Docker containers and automated CI/CD pipelines.",
-      "Engaged in Agile teams and contributed to open-source via Git, conducting code reviews and documentation."
-    ]
-  },
-  {
-    role: "Intern",
-    company: "Tanvox Technologies",
-    period: "2024",
-    description: [
-      "Collaborated on technical projects and developed hands-on skills in software engineering and development workflows.",
-      "Gained practical experience exploring full-stack tools and contributing to collaborative team environments."
-    ]
-  }
-];
-
-export default function Experience() {
+export default function Experience({ debugMode }) {
   return (
-    <section id="experience" className="py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="flex items-center gap-4 mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold">Experience</h2>
-            <div className="h-[2px] bg-border flex-1 ml-4" />
-          </div>
+    <section
+      id="experience"
+      data-debug-box="experience"
+      className="relative border-t border-white/5 py-20 sm:py-28"
+    >
+      <DebugTag
+        label="section#experience · cards"
+        active={debugMode}
+        className="absolute right-6 top-6"
+      />
 
-          <div className="space-y-8">
-            {experienceData.map((job, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+        <SectionHeading
+          eyebrow={EXPERIENCE.eyebrow}
+          heading={EXPERIENCE.heading}
+          headingAccent={EXPERIENCE.headingAccent}
+          subtitle={EXPERIENCE.subtitle}
+        />
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {EXPERIENCE.items.map((item, idx) => {
+            const isPrimary = idx === 0;
+            return (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-card border border-border p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.55,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={isPrimary ? "lg:col-span-2" : ""}
               >
-                <div className="absolute top-0 left-0 w-1 h-full bg-primary/20 group-hover:bg-primary transition-colors" />
-                <div className="flex flex-col md:flex-row md:justify-between mb-6 gap-4">
-                  <div>
-                    <h3 className="text-2xl font-bold flex items-center gap-2">
-                       <Briefcase className="w-5 h-5 text-primary" /> {job.role}
-                    </h3>
-                    <p className="text-lg text-primary font-medium mt-1">{job.company}</p>
+                <TiltCard maxTilt={3.5} className="p-6 sm:p-8">
+                  <div className="flex flex-col justify-between gap-4 border-b border-white/8 pb-5 sm:flex-row sm:items-start">
+                    <div>
+                      <div className="mb-2.5 flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B82F6]/35 bg-[#3B82F6]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
+                          <Briefcase className="h-3 w-3" />
+                          {item.type}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#7C8EA6]">
+                          <MapPin className="h-3 w-3" />
+                          {item.location}
+                        </span>
+                      </div>
+                      <h3 className="text-xl font-bold tracking-tight text-[#F1F5F9] sm:text-2xl">
+                        {item.role}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-[#60A5FA]">
+                        {item.company}
+                      </p>
+                      <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#94A3B8]">
+                        {item.project}
+                      </p>
+                    </div>
+
+                    <div className="shrink-0 sm:text-right">
+                      <span className="inline-block rounded-lg border border-white/10 bg-[#1A2742] px-3 py-1.5 font-mono text-[11px] text-[#CBD5E1]">
+                        {item.period || item.periodLabel}
+                      </span>
+                      <DebugTag
+                        label="TODO: dates"
+                        active={debugMode && !item.period}
+                        className="mt-2 inline-block"
+                      />
+                    </div>
                   </div>
-                  <div className="text-sm font-semibold px-4 py-2 bg-secondary text-secondary-foreground rounded-full w-fit h-fit">
-                    {job.period}
+
+                  {/* Impact bullets */}
+                  <ul
+                    className={`mt-6 grid grid-cols-1 gap-x-8 gap-y-4 ${
+                      isPrimary ? "md:grid-cols-2" : ""
+                    }`}
+                  >
+                    {item.impact.map((bullet) => (
+                      <li key={bullet.title} className="flex gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B82F6]"
+                        />
+                        <div className="text-sm leading-relaxed text-[#CBD5E1]">
+                          <span className="font-semibold text-[#F1F5F9]">
+                            {bullet.title}:
+                          </span>{" "}
+                          {bullet.detail}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Stack pills */}
+                  <div className="mt-6 flex flex-wrap gap-2 border-t border-white/8 pt-5">
+                    {item.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/8 bg-[#18243C] px-2.5 py-1 font-mono text-[11px] text-[#CBD5E1] transition-colors hover:border-[#3B82F6]/35 hover:text-[#F1F5F9]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
                   </div>
-                </div>
-                
-                <ul className="space-y-3">
-                  {job.description.map((item, idx) => (
-                    <li key={idx} className="text-muted-foreground flex items-start gap-2">
-                      <span className="text-primary mt-1.5">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                </TiltCard>
               </motion.div>
-            ))}
-          </div>
-        </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
